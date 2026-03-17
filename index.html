@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaviarEat | คาเวียร์พรีเมียมนำเข้า</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#1a1a1a',
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            goldDark: '#AA8C2C',
+                            light: '#FAFAFA',
+                        },
+                        line: '#00B900',
+                        lineHover: '#009900'
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://cdn.shopify.com/s/files/1/0560/2053/3377/files/caviar_catering_pn.jpg?v=1764745650')",
+                        'texture': "url('https://www.transparenttextures.com/patterns/stardust.png')"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FAFAFA; color: #1a1a1a; }
+        
+        /* Gradients & Shadows */
+        .gold-gradient-text {
+            background: linear-gradient(to right, #D4AF37, #FFF5C3, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        .card-shadow { box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1); }
+        .hero-overlay { background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.9) 100%); }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 350px;
+        }
+
+        /* Image Fallback utility */
+        .img-loading { background: #f0f0f0; animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        /* Sticky Mobile Footer padding adjustment */
+        body { padding-bottom: 70px; }
+        @media (min-width: 768px) { body { padding-bottom: 0; } }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <div class="bg-brand-gold text-brand-black text-center py-2 text-sm font-medium tracking-wide">
+        ✨CAVIAR PREMIUM COLLECTION ผ่านการรับรองคุณภาพระดับสากล นำเข้าโดยตรงจากฟาร์มชั้นนำของโลก ✨
+    </div>
+
+
+    <header class="relative min-h-[85vh] flex items-center justify-center bg-brand-black overflow-hidden">
+        <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center bg-no-repeat scale-105 transform motion-safe:animate-[pulse_10s_ease-in-out_infinite_alternate]"></div>
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="absolute inset-0 bg-texture opacity-30 mix-blend-overlay"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-20">
+            <span class="inline-block py-1 px-3 border border-brand-gold text-brand-gold rounded-full text-xs md:text-sm mb-6 tracking-widest uppercase">Premium Quality</span>
+            
+            <h1 class="font-sans font-medium text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight drop-shadow-2xl">
+                สัมผัสสุนทรียภาพ<br>
+                <span class="gold-gradient-text ">แห่งรสชาติระดับโลก</span>
+            </h1>
+            
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light drop-shadow-md">
+                เราคัดสรร Caviar เกรดที่ดีที่สุดจากฟาร์มระดับพรีเมียม ส่งตรงถึงมือคุณด้วยมาตรฐานการควบคุมอุณหภูมิที่เข้มงวดที่สุด
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="contact('line', 'hero')" class="w-full sm:w-auto bg-line hover:bg-lineHover text-white font-medium text-lg py-4 px-10 rounded-full transition-all shadow-[0_0_20px_rgba(0,185,0,0.4)] hover:shadow-[0_0_30px_rgba(0,185,0,0.6)] flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 3.55 8.915 8.484 9.617.436.088.751.35.845.811.088.428-.15.938-.28 1.481-.132.553-.615 2.503-.664 2.766-.08.411.162.593.535.405.372-.188 3.868-2.316 6.004-3.864 1.252-.907 2.457-1.879 3.554-2.846 4.381-3.666 5.532-6.286 5.532-8.37z"/></svg>
+                    ปรึกษา/สั่งซื้อผ่าน LINE
+                </button>
+                <button onclick="contact('call', 'hero')" class="w-full sm:w-auto bg-transparent border-2 border-white text-white hover:bg-white hover:text-brand-black font-medium text-lg py-4 px-10 rounded-full transition-all flex items-center justify-center gap-2">
+                    <span class="text-xl">📞</span> โทรสอบถาม (24 ชม.)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="products" class="py-20 px-4 bg-brand-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-black mb-4">Collection Caviar</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    ค้นพบรสชาติที่ใช่สำหรับคุณ จากคาเวียร์สายพันธุ์ยอดนิยมระดับโลกที่เราคัดสรรมาอย่างพิถีพิถัน 
+                </p>
+            </div>
+
+            <div id="product-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-brand-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-texture opacity-10"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-brand-gold mb-4">เปรียบเทียบมิติรสชาติ (Flavor Profile)</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto text-sm">
+                    วิเคราะห์และเปรียบเทียบเอกลักษณ์ของคาเวียร์แต่ละชนิด เพื่อประกอบการตัดสินใจ (คลิกที่ป้ายชื่อด้านบนกราฟเพื่อเลือกดูเฉพาะชนิด)
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-10 bg-brand-dark p-6 md:p-10 rounded-2xl border border-gray-800">
+                <div class="w-full md:w-1/2">
+                    <div class="chart-container bg-brand-black/50 p-4 rounded-xl">
+                        <canvas id="flavorChart"></canvas>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-2xl font-serif text-white mb-4">วิธีการเลือกคาเวียร์ของคุณ</h3>
+                    <ul class="space-y-4 text-gray-300 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-gold mt-1">✦</span>
+                            <div>
+                                <strong class="text-brand-light block">ชอบเนื้อสัมผัสเนียนนุ่ม หอมมันแบบเนย (Buttery & Smooth)</strong>
+                                <span class="text-sm text-gray-400">
+                                    แนะนำ <span class="text-brand-gold font-medium">BELUGA</span> (นุ่มนวล ละลายในปากและหอมกลิ่นถั่วอ่อนๆ) หรือ <span class="text-brand-gold font-medium">ROYAL KALUGA</span> (เข้มข้น หอมมัน และมีเท็กซ์เจอร์ที่แตกเป๊าะ)
+                                </span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-gold mt-1">✦</span>
+                            <div>
+                                <strong class="text-brand-light block">ชอบรสชาติซับซ้อน หอมกลิ่นถั่ว (Nutty & Complex)</strong>
+                                <span class="text-sm text-gray-400">
+                                    แนะนำ <span class="text-brand-gold font-medium">ROYAL OSCIETRA</span> (ครีมมี่และได้ความเค็มอมหวานของไอทะเลบางๆ) หรือ <span class="text-brand-gold font-medium">SCHRENCHKII IMPERIAL</span> (สัมผัสเบาสบาย พร้อมกลิ่นอายทะเลที่ทิ้งท้ายยาวนาน)
+                                </span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-gold mt-1">✦</span>
+                            <div>
+                                <strong class="text-brand-light block">ชอบกลิ่นอายทะเลสดชื่นและมีมิติชัดเจน (Refreshing Ocean Notes)</strong>
+                                <span class="text-sm text-gray-400">
+                                    แนะนำ <span class="text-brand-gold font-medium">ROYAL BAERII</span> (รสชาติซับซ้อน มีความเค็มกลมกล่อม สดชื่นแบบไอทะเล และทิ้งรสสัมผัสไว้ได้นาน)
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+                    <button onclick="contact('line', 'chart_section')" class="bg-white text-brand-black hover:bg-brand-gold font-medium py-3 px-8 rounded-full transition-colors w-full sm:w-auto text-center">
+                        ปรึกษาผู้เชี่ยวชาญของเรา
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-20 px-4 bg-brand-black text-white relative border-b border-gray-900">
+      <div class="absolute inset-0 bg-texture opacity-10"></div>
+      <div class="max-w-7xl mx-auto relative z-10">
+          <div class="text-center mb-16">
+              <h2 class="font-serif text-4xl md:text-5xl text-brand-gold mb-4 tracking-wide">The Epitome of Luxury</h2>
+              <div class="w-24 h-1 bg-brand-gold mx-auto mb-6"></div>
+              <p class="text-gray-400 max-w-2xl mx-auto font-light text-lg">
+                  นิยามแห่งความสมบูรณ์แบบที่แท้จริง
+              </p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div class="group p-8 bg-gradient-to-b from-gray-900 to-brand-black border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] rounded-xl">
+                  <div class="flex justify-center mb-6 text-brand-gold group-hover:scale-110 transition-transform duration-500">
+                      <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+                          <circle cx="12" cy="8" r="7"></circle>
+                          <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                      </svg>
+                  </div>
+                  <h3 class="font-serif text-xl text-brand-goldLight mb-3 text-center">เอกสิทธิ์แห่งสายพันธุ์</h3>
+                  <p class="text-gray-400 text-sm leading-relaxed text-center font-light">คัดสรรเฉพาะไข่ปลาสเตอร์เจียนสายพันธุ์บริสุทธิ์ จากแหล่งน้ำที่ได้รับการดูแลอย่างสมบูรณ์แบบ</p>
+              </div>
+
+              <div class="group p-8 bg-gradient-to-b from-gray-900 to-brand-black border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] rounded-xl">
+                  <div class="flex justify-center mb-6 text-brand-gold group-hover:scale-110 transition-transform duration-500">
+                      <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+                          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                      </svg>
+                  </div>
+                  <h3 class="font-serif text-xl text-brand-goldLight mb-3 text-center">ศิลปะแห่งมาลอสซอล</h3>
+                  <p class="text-gray-400 text-sm leading-relaxed text-center font-light">ปรุงรสด้วยเกลือบริสุทธิ์ในปริมาณที่น้อยที่สุด เพื่อเชิดชูรสสัมผัสและกลิ่นหอมตามธรรมชาติ</p>
+              </div>
+
+              <div class="group p-8 bg-gradient-to-b from-gray-900 to-brand-black border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] rounded-xl">
+                  <div class="flex justify-center mb-6 text-brand-gold group-hover:scale-110 transition-transform duration-500">
+                      <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                  </div>
+                  <h3 class="font-serif text-xl text-brand-goldLight mb-3 text-center">คุณค่าทางโภชนาการ</h3>
+                  <p class="text-gray-400 text-sm leading-relaxed text-center font-light">อุดมด้วยโอเมก้า 3 และสารต้านอนุมูลอิสระ มอบความเยาว์วัยและฟื้นฟูสุขภาพอย่างล้ำลึก</p>
+              </div>
+
+              <div class="group p-8 bg-gradient-to-b from-gray-900 to-brand-black border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] rounded-xl">
+                  <div class="flex justify-center mb-6 text-brand-gold group-hover:scale-110 transition-transform duration-500">
+                      <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+                          <path d="M6 2h12l4 7-10 13L2 9z"></path>
+                          <line x1="2" y1="9" x2="22" y2="9"></line>
+                          <line x1="12" y1="22" x2="12" y2="9"></line>
+                          <line x1="6" y1="2" x2="12" y2="9"></line>
+                          <line x1="18" y1="2" x2="12" y2="9"></line>
+                      </svg>
+                  </div>
+                  <h3 class="font-serif text-xl text-brand-goldLight mb-3 text-center">ประณีตระดับงานฝีมือ</h3>
+                  <p class="text-gray-400 text-sm leading-relaxed text-center font-light">ทุกกระบวนการเก็บเกี่ยวและบรรจุ ดำเนินการด้วยความพิถีพิถันโดยผู้เชี่ยวชาญเฉพาะทาง</p>
+              </div>
+          </div>
+      </div>
+  </section>
+
+    
+    <section class="py-20 bg-gray-50 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-brand-gold font-bold tracking-widest text-sm uppercase mb-2 block">Customer Testimonials</span>
+                <h2 class="font-serif text-4xl text-brand-black mb-4">เสียงตอบรับจากลูกค้าระดับ VIP</h2>
+                <div class="w-16 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="bg-white p-8 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-gray-100 relative">
+                    <div class="absolute top-4 right-6 text-6xl text-gray-100 font-serif opacity-50 select-none">"</div>
+                    
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="w-14 h-14 bg-gradient-to-br from-brand-gold to-brand-goldDark text-white rounded-full flex items-center justify-center font-serif text-xl font-bold shadow-md">
+                            วพ
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-black">คุณ วรภัทร</h4>
+                            <div class="flex items-center gap-1 text-xs text-green-600 mt-0.5 font-medium">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                ผู้ซื้อที่ยืนยันแล้ว
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex text-brand-gold text-lg">
+                            ★★★★★
+                        </div>
+                        <span class="text-xs text-gray-400">1 สัปดาห์ที่แล้ว</span>
+                    </div>
+                    
+                    <div class="inline-block bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full mb-4">
+                        <span class="font-medium text-brand-black">ซื้อสินค้า:</span> ROYAL OSCIETRA
+                    </div>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed mb-4 relative z-10 italic">
+                        "สั่ง Osetra ไปรับรองลูกค้าระดับ VVIP ประทับใจมากครับ ไข่เต่งตึง รสชาติละมุน มีกลิ่นหอมถั่วอ่อนๆ ตามที่ผู้เชี่ยวชาญแนะนำเลย แพ็คเกจจิ้งเก็บความเย็นมาดีมาก แอดมินให้คำแนะนำเรื่องการจับคู่กับแชมเปญได้เป็นอย่างดี แนะนำเลยครับ"
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-gray-100 relative transform md:-translate-y-4">
+                    <div class="absolute top-4 right-6 text-6xl text-gray-100 font-serif opacity-50 select-none">"</div>
+                    
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="w-14 h-14 bg-gradient-to-br from-gray-800 to-black text-white rounded-full flex items-center justify-center font-serif text-xl font-bold shadow-md">
+                            P
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-black">K. พิมพิกา</h4>
+                            <div class="flex items-center gap-1 text-xs text-green-600 mt-0.5 font-medium">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                ผู้ซื้อที่ยืนยันแล้ว
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex text-brand-gold text-lg">
+                            ★★★★★
+                        </div>
+                        <span class="text-xs text-gray-400">3 วันที่แล้ว</span>
+                    </div>
+                    
+                    <div class="inline-block bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full mb-4">
+                        <span class="font-medium text-brand-black">ซื้อสินค้า:</span> BELUGA
+                    </div>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed mb-4 relative z-10 italic">
+                        "ลองสั่ง Beluga มาฉลองครบรอบแต่งงาน ไม่ผิดหวังเลยค่ะ เนื้อสัมผัสละลายในปากจริงๆ รสชาตินุ่มนวลสมราคา คุ้มค่ากับวันพิเศษมากๆ จัดส่งด่วนตรงเวลาเป๊ะด้วยรถคุมอุณหภูมิ รอบหน้าจะลอง Kaluga บ้างค่ะ"
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-gray-100 relative">
+                    <div class="absolute top-4 right-6 text-6xl text-gray-100 font-serif opacity-50 select-none">"</div>
+                    
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="w-14 h-14 bg-gradient-to-br from-brand-goldDark to-brand-black text-white rounded-full flex items-center justify-center font-serif text-xl font-bold shadow-md">
+                            อ
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-black">คุณ เอกรัตน์</h4>
+                            <div class="flex items-center gap-1 text-xs text-green-600 mt-0.5 font-medium">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                ผู้ซื้อที่ยืนยันแล้ว
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex text-brand-gold text-lg">
+                            ★★★★★
+                        </div>
+                        <span class="text-xs text-gray-400">1 เดือนที่แล้ว</span>
+                    </div>
+                    
+                    <div class="inline-block bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full mb-4">
+                        <span class="font-medium text-brand-black">ซื้อสินค้า:</span> SCHRENCHKII IMPERIAL
+                    </div>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed mb-4 relative z-10 italic">
+                        "ซื้อเป็นเซ็ตของขวัญส่งให้ผู้ใหญ่ ทางร้านแพ็คกล่องมาได้หรูหรามากครับ คนรับทักมาชมว่าอร่อย ทานง่าย และดูพรีเมียมมาก รู้สึกประทับใจบริการทั้งก่อนและหลังการขาย ไว้จะกลับมาอุดหนุนใหม่แน่นอนครับ"
+                    </p>
+                </div>
+                
+            </div>
+            
+            <div class="text-center mt-10">
+                <div class="inline-flex items-center gap-2 text-sm text-gray-500 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                    <span class="text-brand-gold">★</span> คะแนนรีวิวเฉลี่ย 4.9/5 จากลูกค้ากว่า 500+ ท่าน
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-black text-white pt-16 pb-24 md:pb-10 px-4 border-t border-brand-gold/20">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-serif text-3xl mb-6">ยกระดับมื้อพิเศษของคุณวันนี้</h2>
+            <p class="text-gray-400 mb-8">สอบถามข้อมูลสินค้า เช็คสต็อก หรือขอคำแนะนำเพิ่มเติมได้ตลอด 24 ชั่วโมง</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <button onclick="contact('line', 'footer')" class="bg-line hover:bg-lineHover text-white py-4 px-10 rounded-full font-medium text-lg flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 3.55 8.915 8.484 9.617.436.088.751.35.845.811.088.428-.15.938-.28 1.481-.132.553-.615 2.503-.664 2.766-.08.411.162.593.535.405.372-.188 3.868-2.316 6.004-3.864 1.252-.907 2.457-1.879 3.554-2.846 4.381-3.666 5.532-6.286 5.532-8.37z"/></svg>
+                    @CaviarEat
+                </button>
+            </div>
+            
+            <div class="text-gray-600 text-sm">
+                <p>&copy; 2026 CaviarEat Thailand. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-0 left-0 w-full z-50 flex md:hidden bg-white shadow-[0_-5px_15px_rgba(0,0,0,0.1)]">
+        <button onclick="contact('call', 'sticky_mobile')" class="w-1/3 bg-gray-100 text-brand-black font-medium py-4 flex flex-col items-center justify-center border-r border-gray-200">
+            <span class="text-xl mb-1">📞</span>
+            <span class="text-[10px] uppercase">โทรสอบถาม</span>
+        </button>
+        <button onclick="contact('line', 'sticky_mobile')" class="w-2/3 bg-line text-white font-medium py-4 flex items-center justify-center gap-2">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 3.55 8.915 8.484 9.617.436.088.751.35.845.811.088.428-.15.938-.28 1.481-.132.553-.615 2.503-.664 2.766-.08.411.162.593.535.405.372-.188 3.868-2.316 6.004-3.864 1.252-.907 2.457-1.879 3.554-2.846 4.381-3.666 5.532-6.286 5.532-8.37z"/></svg>
+            <span class="text-lg">แชทสั่งซื้อทาง LINE</span>
+        </button>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 'beluga',
+                name: 'BELUGA',
+                scientific: 'Huso Huso',
+                badge: 'Rare & Premium',
+                img: 'https://cdn.shopify.com/s/files/1/0560/2053/3377/files/Caviale-Beluga-Huso-Huso-CaviarEat-mockup.webp?v=1726367219',
+                flavor: 'Smooth, buttery texture with a delicate, slightly nutty flavor.',
+                origin: 'Italy, Iran',
+                age: '15-17 years',
+                egg: 'Biggest 3.2 mm / Gray, Dark Gray',
+                price: '1,500',
+                metrics: { creamy: 10, nutty: 4, seaFlavor: 3, firmness: 6, size: 10 }
+            },
+            {
+                id: 'oscietra',
+                name: 'ROYAL OSCIETRA',
+                scientific: 'Acipenser Gueldenstaedtii',
+                badge: 'Best Seller',
+                img: 'https://cdn.shopify.com/s/files/1/0560/2053/3377/files/Royal-Oscietra-CaviarEat_5f16dceb-3f92-4fb1-bbf7-d8ca3a055907.jpg?v=1724137593',
+                flavor: 'Slightly salty burst, creamy nutty taste, a hint of ocean brininess.',
+                origin: 'Russia, Italy',
+                age: '10-12 years',
+                egg: 'Biggest 2.9-3.0 mm / Deep amber to dark green tones',
+                price: '600',
+                metrics: { creamy: 7, nutty: 9, seaFlavor: 6, firmness: 8, size: 8 }
+            },
+            {
+                id: 'kaluga',
+                name: 'ROYAL KALUGA',
+                scientific: 'Huso Dauricus',
+                badge: 'Chef Choice',
+                img: 'https://cdn.shopify.com/s/files/1/0560/2053/3377/files/Caviale-Royal-Kaluga-CaviarEat_6f897d2e-2dcb-491c-bdf6-c856e5ac0ad9.webp?v=1724137320',
+                flavor: 'Rich, buttery, and nutty with a slight briny undertone, pop.',
+                origin: 'Amur River (China)',
+                age: '12-15 years',
+                egg: 'Biggest 3.0-3.1mm / Chocolate brown to dark amber color',
+                price: '550',
+                metrics: { creamy: 9, nutty: 7, seaFlavor: 5, firmness: 9, size: 9 }
+            },
+            {
+                id: 'baerii',
+                name: 'ROYAL BAERII',
+                scientific: 'Acipenser Baerii',
+                badge: 'Intense Flavor',
+                img: 'https://cdn.shopify.com/s/files/1/0560/2053/3377/files/baerii-caviar.jpg?v=1747227957', 
+                flavor: 'Complex, mild saltiness, refreshing ocean notes and long aftertaste.',
+                origin: 'Iran, Italy, Spain',
+                age: '8 years',
+                egg: 'Biggest 2.7-2.9 mm / Dark, Gray',
+                price: '550',
+                metrics: { creamy: 6, nutty: 5, seaFlavor: 8, firmness: 7, size: 6 }
+            },
+            {
+                id: 'schrenchkii',
+                name: 'SCHRENCHKII IMPERIAL',
+                scientific: 'Acipenser Schrenchkii × Huso Dauricus',
+                badge: 'Elegant',
+                img: 'https://cdn.shopify.com/s/files/1/0560/2053/3377/files/Caviareat-Schrenkii-Imperial.webp?v=1734407910',
+                flavor: 'A nutty and light, buttery flavour with a long, briny finish.',
+                origin: 'Amur River',
+                age: '10-12 years',
+                egg: 'Biggest 3.0-3.1mm / Light to dark brown - with a hint of gold',
+                price: '500',
+                metrics: { creamy: 7, nutty: 8, seaFlavor: 7, firmness: 8, size: 8 }
+            }
+        ];
+
+        function contact(channel, location, productName = '') {
+            let msg = productName ? `สนใจสอบถามสินค้า: ${productName}` : 'สวัสดีค่ะ สนใจสอบถามข้อมูลคาเวียร์';
+            console.log(`[Event] ${channel.toUpperCase()} clicked from ${location}. Context: ${msg}`);
+            
+            if(channel === 'line') {
+                const lineId = ''; 
+                const lineUrl = `https://line.me/R/ti/p/${lineId}?text=${encodeURIComponent(msg)}`;
+                window.open(lineUrl, 'https://lin.ee/g3UBdPb');
+                
+            } else if (channel === 'call') {
+                window.location.href = 'tel:0811331337';
+            }
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('product-gallery');
+            products.forEach(p => {
+                const badgeHtml = p.badge ? `<div class="absolute top-4 right-4 bg-brand-gold text-brand-black text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">${p.badge}</div>` : '';
+                
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl overflow-hidden card-shadow group border border-gray-100 flex flex-col h-full transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl';
+                card.innerHTML = `
+                    <div class="relative aspect-square overflow-hidden bg-gray-100">
+                        ${badgeHtml}
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1559564106-218a55639454?w=600&h=400&fit=crop'">
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition duration-300"></div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-xs text-brand-goldDark font-serif italic mb-1">${p.scientific}</div>
+                        <h3 class="font-serif text-2xl text-brand-black mb-2">${p.name}</h3>
+                        
+                        <p class="text-gray-600 text-sm mb-4 flex-grow leading-relaxed">"${p.flavor}"</p>
+                        
+                        <div class="text-[13px] text-gray-700 mb-6 space-y-2 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <div class="flex justify-between border-b border-gray-200 pb-1">
+                                <span class="font-medium text-gray-500">Origin:</span> 
+                                <span class="text-right">${p.origin}</span>
+                            </div>
+                            <div class="flex justify-between border-b border-gray-200 pb-1">
+                                <span class="font-medium text-gray-500">Age:</span> 
+                                <span class="text-right">${p.age}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium text-gray-500">Egg:</span> 
+                                <span class="text-right break-words ml-4">${p.egg}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-gray-100 mb-4 flex justify-between items-end">
+                            <div class="text-sm text-gray-500">ราคาเริ่มต้น</div>
+                            <div class="text-right">
+                                <span class="font-bold text-xl text-brand-black">฿${p.price}</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="contact('line', 'product_card', '${p.name}')" class="w-full bg-brand-dark text-white hover:bg-line text-center py-3 rounded-xl font-medium transition-colors flex justify-center items-center gap-2">
+                            <span class="text-lg">💬</span> สั่งซื้อ / สอบถาม
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('flavorChart').getContext('2d');
+            
+            const chartColors = [
+                { bg: 'rgba(212, 175, 55, 0.4)', border: '#D4AF37' },
+                { bg: 'rgba(250, 250, 250, 0.2)', border: '#FAFAFA' },
+                { bg: 'rgba(156, 163, 175, 0.2)', border: '#9CA3AF' },
+                { bg: 'rgba(180, 150, 80, 0.2)', border: '#B49650' },
+                { bg: 'rgba(200, 200, 200, 0.2)', border: '#C8C8C8' }
+            ];
+
+            const datasets = products.map((item, index) => {
+                const color = chartColors[index % chartColors.length];
+                const isVisible = index < 2; 
+                
+                return {
+                    label: item.name,
+                    data: [item.metrics.creamy, item.metrics.nutty, item.metrics.seaFlavor, item.metrics.firmness, item.metrics.size],
+                    fill: true,
+                    backgroundColor: color.bg,
+                    borderColor: color.border,
+                    pointBackgroundColor: color.border,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: color.border,
+                    borderWidth: 2,
+                    hidden: !isVisible 
+                };
+            });
+
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Creaminess (ครีมมี่)', 'Nuttiness (กลิ่นถั่ว)', 'Sea Flavor (รสทะเล)', 'Firmness (ความเต่งตึง)', 'Size (ขนาดไข่)'],
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#D1D5DB', 
+                                font: { family: 'Prompt', size: 12 },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 10, 10, 0.9)',
+                            titleFont: { family: 'Prompt', size: 14 },
+                            bodyFont: { family: 'Prompt', size: 13 },
+                            borderColor: '#D4AF37',
+                            borderWidth: 1,
+                            padding: 12
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: {
+                                font: { family: 'Prompt', size: 12 },
+                                color: '#D4AF37' 
+                            },
+                            ticks: {
+                                display: false,
+                                min: 0,
+                                max: 10
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            initChart();
+        });
+    </script>
+</body>
+</html>
